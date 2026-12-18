@@ -1,0 +1,210 @@
+---
+import { siteConfig } from "../data/config";
+
+const perfilesB2B = [
+  {
+    title: "Tiendas y Minimercados",
+    desc: "Empaques de alta rotación (displays x 30 y paquetes en hoja) con márgenes de ganancia del 35% al 45%.",
+  },
+  {
+    title: "Panaderías y Pastelerías",
+    desc: "Bocadillo horneable en bloque de 5 kg, arequipe repostero y jaleas con abastecimiento constante semanal o quincenal.",
+  },
+  {
+    title: "Distribuidoras y Supermercados",
+    desc: "Descuentos por volumen, empaque protegido para transporte nacional y fechas de vencimiento largas.",
+  },
+  {
+    title: "Empresas y Marca Blanca",
+    desc: "Anchetas corporativas, recordatorios empresariales y opción de producción a pedido con tu marca.",
+  },
+];
+---
+
+<section id="mayoristas" class="py-24 px-4 sm:px-6 bg-[#FAF3E8] border-y border-amber-200/70">
+  <div class="max-w-6xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      <div class="lg:col-span-5 space-y-6 reveal">
+        <p class="text-amber-800 text-xs uppercase tracking-[0.25em] font-bold">
+          Portal de Proveedores · Colombia
+        </p>
+        <h2 class="text-3xl sm:text-4xl font-bold text-stone-900 leading-tight">
+          ¿Buscas un proveedor confiable de <span class="text-rose-700 italic">Bocadillo Veleño</span>?
+        </h2>
+        <p class="text-stone-700 text-sm sm:text-base leading-relaxed">
+          Facilitamos el abastecimiento directo desde nuestra fábrica en Vélez hacia cualquier ciudad del país. Sin intermediarios, con calidad constante y atención ágil por WhatsApp.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3.5 pt-2">
+          {perfilesB2B.map((item) => (
+            <div class="p-4 rounded-2xl bg-white border border-amber-200/80 shadow-xs">
+              <h3 class="text-rose-800 font-bold text-sm font-sans mb-1">{item.title}</h3>
+              <p class="text-stone-600 text-xs leading-relaxed">{item.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 reveal">
+        <form
+          id="mayorista-form"
+          data-wa={siteConfig.whatsappNumber}
+          class="p-6 sm:p-10 rounded-3xl bg-white border border-stone-200 shadow-xl shadow-amber-900/5 space-y-5"
+        >
+          <div>
+            <h3 class="text-2xl font-bold text-stone-900">Solicitar Lista de Precios Mayoristas</h3>
+            <p class="text-stone-600 text-xs sm:text-sm mt-1">
+              Completa tus datos y recibe tu cotización con flete estimado directamente por WhatsApp.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="b2b-nombre" class="block text-xs uppercase tracking-wider text-stone-700 font-semibold mb-1.5">
+                Tu nombre
+              </label>
+              <input
+                id="b2b-nombre"
+                type="text"
+                required
+                placeholder="Ej. Carlos Mendoza"
+                class="w-full px-4 py-3 rounded-xl bg-stone-50 border border-stone-300 text-stone-900 placeholder-stone-400 text-sm focus:outline-none focus:border-rose-600 focus:bg-white"
+              />
+            </div>
+
+            <div>
+              <label for="b2b-negocio" class="block text-xs uppercase tracking-wider text-stone-700 font-semibold mb-1.5">
+                Nombre del negocio
+              </label>
+              <input
+                id="b2b-negocio"
+                type="text"
+                required
+                placeholder="Ej. Panadería La Espiga"
+                class="w-full px-4 py-3 rounded-xl bg-stone-50 border border-stone-300 text-stone-900 placeholder-stone-400 text-sm focus:outline-none focus:border-rose-600 focus:bg-white"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="b2b-ciudad" class="block text-xs uppercase tracking-wider text-stone-700 font-semibold mb-1.5">
+                Ciudad y Departamento
+              </label>
+              <input
+                id="b2b-ciudad"
+                type="text"
+                required
+                placeholder="Ej. Bogotá, Cundinamarca"
+                class="w-full px-4 py-3 rounded-xl bg-stone-50 border border-stone-300 text-stone-900 placeholder-stone-400 text-sm focus:outline-none focus:border-rose-600 focus:bg-white"
+              />
+            </div>
+
+            <div>
+              <label for="b2b-tipo" class="block text-xs uppercase tracking-wider text-stone-700 font-semibold mb-1.5">
+                Tipo de negocio
+              </label>
+              <select
+                id="b2b-tipo"
+                class="w-full px-4 py-3 rounded-xl bg-stone-50 border border-stone-300 text-stone-900 text-sm focus:outline-none focus:border-rose-600 focus:bg-white"
+              >
+                <option value="Tienda / Minimercado">Tienda / Minimercado</option>
+                <option value="Panadería / Pastelería">Panadería / Pastelería</option>
+                <option value="Supermercado / Distribuidora">Supermercado / Distribuidora</option>
+                <option value="Cafetería / Restaurante / Hotel">Cafetería / Restaurante / Hotel</option>
+                <option value="Emprendedor / Revendedor">Emprendedor / Revendedor</option>
+                <option value="Regalos Corporativos / Marca Blanca">Regalos Corporativos / Marca Blanca</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="b2b-volumen" class="block text-xs uppercase tracking-wider text-stone-700 font-semibold mb-1.5">
+                Volumen estimado del pedido
+              </label>
+              <select
+                id="b2b-volumen"
+                class="w-full px-4 py-3 rounded-xl bg-stone-50 border border-stone-300 text-stone-900 text-sm focus:outline-none focus:border-rose-600 focus:bg-white"
+              >
+                <option value="Pack Inicial ($300.000 - $600.000)">Pack Inicial ($300.000 - $600.000)</option>
+                <option value="Pedido Mediano ($600.000 - $1.500.000)">Pedido Mediano ($600.000 - $1.500.000)</option>
+                <option value="Distribuidor / Alto Volumen (+$1.500.000)">Distribuidor / Alto Volumen (+$1.500.000)</option>
+                <option value="Solo cotizar bloque horneable panadería">Solo cotizar bloque horneable panadería</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="b2b-frecuencia" class="block text-xs uppercase tracking-wider text-stone-700 font-semibold mb-1.5">
+                Frecuencia de compra
+              </label>
+              <select
+                id="b2b-frecuencia"
+                class="w-full px-4 py-3 rounded-xl bg-stone-50 border border-stone-300 text-stone-900 text-sm focus:outline-none focus:border-rose-600 focus:bg-white"
+              >
+                <option value="Semanal">Semanal</option>
+                <option value="Quincenal">Quincenal</option>
+                <option value="Mensual">Mensual</option>
+                <option value="Compra única / Prueba inicial">Compra única / Prueba inicial</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="b2b-notas" class="block text-xs uppercase tracking-wider text-stone-700 font-semibold mb-1.5">
+              Productos de interés o comentarios
+            </label>
+            <textarea
+              id="b2b-notas"
+              rows="3"
+              placeholder="Ej. Me interesan 10 cajas de bocadillo en hoja de bijao y 4 bloques horneables de 5 kg..."
+              class="w-full px-4 py-3 rounded-xl bg-stone-50 border border-stone-300 text-stone-900 placeholder-stone-400 text-sm focus:outline-none focus:border-rose-600 focus:bg-white"
+            ></textarea>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full py-4 rounded-xl bg-rose-700 hover:bg-rose-800 text-white font-bold text-sm uppercase tracking-wider transition-all shadow-md shadow-rose-700/20 cursor-pointer"
+          >
+            Solicitar Cotización Mayorista por WhatsApp
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById("mayorista-form") as HTMLFormElement | null;
+  if (form) {
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const wa = form.dataset.wa || "573107805645";
+      const nombre = (document.getElementById("b2b-nombre") as HTMLInputElement).value.trim();
+      const negocio = (document.getElementById("b2b-negocio") as HTMLInputElement).value.trim();
+      const ciudad = (document.getElementById("b2b-ciudad") as HTMLInputElement).value.trim();
+      const tipo = (document.getElementById("b2b-tipo") as HTMLSelectElement).value;
+      const volumen = (document.getElementById("b2b-volumen") as HTMLSelectElement).value;
+      const frecuencia = (document.getElementById("b2b-frecuencia") as HTMLSelectElement).value;
+      const notas = (document.getElementById("b2b-notas") as HTMLTextAreaElement).value.trim();
+
+      const lines = [
+        "Hola, solicito información de *PRECIOS MAYORISTAS / PROVEEDOR*:",
+        "",
+        `• *Contacto:* ${nombre}`,
+        `• *Negocio:* ${negocio}`,
+        `• *Tipo:* ${tipo}`,
+        `• *Ciudad:* ${ciudad}`,
+        `• *Volumen estimado:* ${volumen}`,
+        `• *Frecuencia:* ${frecuencia}`,
+      ];
+      if (notas) {
+        lines.push(`• *Productos de interés:* ${notas}`);
+      }
+      lines.push("", "Quedo atento a la lista de precios y tiempos de despacho. ¡Gracias!");
+
+      const url = `https://wa.me/${wa}?text=${encodeURIComponent(lines.join("\n"))}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+  }
+</script>

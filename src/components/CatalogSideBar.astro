@@ -1,0 +1,81 @@
+---
+import { catalogCategories } from "../data/catalogo";
+---
+
+<div id="sidebar-modal" class="hidden fixed inset-0 z-50">
+  <div id="sidebar-backdrop" class="absolute inset-0 bg-stone-900/45 backdrop-blur-xs"></div>
+
+  <aside class="absolute left-0 top-0 bottom-0 w-full max-w-xs bg-white border-r border-stone-200 shadow-2xl flex flex-col">
+    <div class="p-5 border-b border-stone-200 flex items-center justify-between">
+      <div>
+        <h3 class="text-lg font-bold text-stone-900 font-serif-editorial">Líneas de Producto</h3>
+        <p class="text-xs text-stone-500">Detal y Mayorista</p>
+      </div>
+      <button
+        type="button"
+        id="close-sidebar-btn"
+        class="p-2 rounded-full bg-stone-100 text-stone-600 hover:text-stone-900 cursor-pointer"
+        aria-label="Cerrar menú"
+      >
+        ✕
+      </button>
+    </div>
+
+    <nav class="p-4 flex-1 overflow-y-auto space-y-1.5">
+      <a
+        href="/#inicio"
+        class="sidebar-link block px-4 py-3 rounded-xl text-sm font-medium text-stone-700 hover:bg-stone-100 hover:text-rose-700 transition-colors"
+      >
+        Inicio
+      </a>
+      <a
+        href="/catalogo"
+        class="sidebar-link block px-4 py-3 rounded-xl text-sm font-bold text-rose-800 bg-rose-50 border border-rose-200"
+      >
+        Ver Catálogo Completo
+      </a>
+      <a
+        href="/#mayoristas"
+        class="sidebar-link block px-4 py-3 rounded-xl text-sm text-amber-950 bg-amber-50 border border-amber-200 font-semibold"
+      >
+        Portal Mayoristas / Proveedores
+      </a>
+
+      <p class="px-4 pt-4 pb-1 text-[10px] uppercase tracking-[0.22em] text-stone-400 font-bold">
+        Categorías del Catálogo
+      </p>
+
+      {catalogCategories.map((cat) => (
+        <a
+          href={`/catalogo/${cat.id}`}
+          class="sidebar-link block px-4 py-3 rounded-xl text-sm text-stone-700 hover:bg-rose-50 hover:text-rose-800 transition-colors"
+        >
+          {cat.title}
+        </a>
+      ))}
+
+      <a
+        href="/#ubicacion"
+        class="sidebar-link block px-4 py-3 rounded-xl text-sm text-stone-700 hover:bg-stone-100 hover:text-rose-700 transition-colors"
+      >
+        Fábrica y Ubicación
+      </a>
+    </nav>
+  </aside>
+</div>
+
+<script>
+  const sidebarModal = document.getElementById("sidebar-modal");
+  const sidebarBackdrop = document.getElementById("sidebar-backdrop");
+  const closeSidebarBtn = document.getElementById("close-sidebar-btn");
+  const openSidebarBtns = document.querySelectorAll("[data-open-sidebar]");
+  const sidebarLinks = document.querySelectorAll(".sidebar-link");
+
+  const openSidebar = () => sidebarModal?.classList.remove("hidden");
+  const closeSidebar = () => sidebarModal?.classList.add("hidden");
+
+  openSidebarBtns.forEach((b) => b.addEventListener("click", openSidebar));
+  closeSidebarBtn?.addEventListener("click", closeSidebar);
+  sidebarBackdrop?.addEventListener("click", closeSidebar);
+  sidebarLinks.forEach((l) => l.addEventListener("click", closeSidebar));
+</script>

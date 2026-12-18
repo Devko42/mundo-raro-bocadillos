@@ -1,0 +1,134 @@
+---
+import { siteConfig } from "../data/config";
+
+const heroBg = "/images/fondo.jpg";
+---
+
+<section
+  id="inicio"
+  class="relative min-h-[88vh] flex items-center pt-28 pb-16 overflow-hidden bg-gradient-to-br from-[#FFF9F2] via-[#FFFDF9] to-[#FDF2F0]"
+>
+  <div
+    id="hero-bg-layer"
+    class="absolute inset-0 scale-110 will-change-transform transition-[filter] duration-150 pointer-events-none"
+  >
+    <img
+      src={heroBg}
+      alt="Fábrica de Bocadillos en Vélez Santander"
+      class="w-full h-full object-cover opacity-20"
+      onerror="this.style.display='none'"
+    />
+  </div>
+  <div class="absolute inset-0 bg-gradient-to-b from-[#FFFDF9]/85 via-[#FFFDF9]/75 to-[#FFFDF9]"></div>
+
+  <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-10 w-full">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7">
+        <div class="inline-flex flex-wrap items-center gap-2 px-4 py-1.5 rounded-full bg-rose-50 border border-rose-200 text-rose-800 text-xs uppercase tracking-[0.16em] font-semibold mb-6">
+          <span>★ {siteConfig.googleRating} en Google ({siteConfig.googleReviewsCount} reseñas)</span>
+          <span class="text-rose-400">•</span>
+          <span>Envíos a toda Colombia</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-6xl font-bold text-stone-900 leading-tight mb-6">
+          El auténtico <span class="text-rose-700 italic">Bocadillo Veleño</span> directo de fábrica a tu negocio o tu mesa
+        </h1>
+
+        <p class="text-stone-600 text-base sm:text-lg leading-relaxed mb-8 max-w-2xl">
+          Elaboramos dulces de guayaba, arequipes y línea horneable desde el corazón de Vélez, Santander.
+          Compra <strong class="text-stone-900">al detal con envío nacional</strong> o conviértete en{" "}
+          <strong class="text-amber-800">distribuidor mayorista</strong> con precios directos de fábrica.
+        </p>
+
+        <div class="flex flex-wrap gap-4">
+          <a
+            href="/catalogo"
+            class="px-7 py-3.5 rounded-full bg-rose-700 text-white font-semibold hover:bg-rose-800 transition-all shadow-md shadow-rose-700/20"
+          >
+            Ir al Catálogo Completo
+          </a>
+          <a
+            href="#mayoristas"
+            class="px-7 py-3.5 rounded-full bg-amber-100 border border-amber-300 text-amber-950 font-semibold hover:bg-amber-200 transition-all"
+          >
+            Soy Distribuidor / Mayorista
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="p-6 sm:p-8 rounded-3xl bg-white border border-stone-200/90 shadow-xl shadow-stone-900/5 space-y-5">
+          <p class="text-xs uppercase tracking-[0.22em] text-rose-700 font-bold">
+            ¿Por qué comprar directo a fábrica?
+          </p>
+
+          <div class="space-y-4">
+            <div class="flex items-start gap-3.5">
+              <span class="w-9 h-9 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 flex items-center justify-center shrink-0 font-bold text-sm">
+                01
+              </span>
+              <div>
+                <h3 class="text-stone-900 font-semibold text-sm font-sans">Frescura Garantizada de Vélez</h3>
+                <p class="text-stone-600 text-xs mt-0.5 leading-relaxed">
+                  Lotes recién empacados en hoja de bijao y empaque sellado, sin meses en bodega.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5">
+              <span class="w-9 h-9 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 flex items-center justify-center shrink-0 font-bold text-sm">
+                02
+              </span>
+              <div>
+                <h3 class="text-stone-900 font-semibold text-sm font-sans">Facilidad de Proveedor B2B</h3>
+                <p class="text-stone-600 text-xs mt-0.5 leading-relaxed">
+                  Precios escalonados por caja, línea horneable para panaderías y reposición programada.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5">
+              <span class="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center shrink-0 font-bold text-sm">
+                03
+              </span>
+              <div>
+                <h3 class="text-stone-900 font-semibold text-sm font-sans">Despachos Nacionales Seguros</h3>
+                <p class="text-stone-600 text-xs mt-0.5 leading-relaxed">
+                  Enviamos a Bogotá, Medellín, Cali, Bucaramanga, Barranquilla y municipios. Envío gratis al detal desde $120.000.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const bgLayer = document.getElementById("hero-bg-layer");
+  if (bgLayer) {
+    let ticking = false;
+    const updateHeroBg = () => {
+      const y = window.scrollY;
+      const progress = Math.min(y / 600, 1);
+      const translateY = progress * 55;
+      const scale = 1.1 + progress * 0.05;
+      const blur = progress * 6;
+      bgLayer.style.transform = `translate3d(0, ${translateY}px, 0) scale(${scale})`;
+      bgLayer.style.filter = `blur(${blur}px)`;
+      ticking = false;
+    };
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!ticking) {
+          window.requestAnimationFrame(updateHeroBg);
+          ticking = true;
+        }
+      },
+      { passive: true }
+    );
+  }
+</script>

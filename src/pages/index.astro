@@ -1,0 +1,28 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import CatalogSideBar from "../components/CatalogSideBar.astro";
+import Hero from "../components/Hero.astro";
+import CatalogoPreview from "../components/CatalogoPreview.astro";
+import Mayoristas from "../components/Mayoristas.astro";
+import EnviosNacionales from "../components/EnviosNacionales.astro";
+import Ubicacion from "../components/Ubicacion.astro";
+import Footer from "../components/Footer.astro";
+import CartDrawer from "../components/CartDrawer.astro";
+import WhatsAppFloat from "../components/WhatsAppFloat.astro";
+---
+
+<Layout>
+  <Navbar />
+  <CatalogSideBar />
+  <main>
+    <Hero />
+    <CatalogoPreview />
+    <Mayoristas />
+    <EnviosNacionales />
+    <Ubicacion />
+  </main>
+  <Footer />
+  <CartDrawer />
+  <WhatsAppFloat />
+</Layout>

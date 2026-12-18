@@ -1,0 +1,124 @@
+---
+import { formatCOP, type ProductItem } from "../data/catalogo";
+
+interface Props {
+  item: ProductItem;
+}
+
+const { item } = Astro.props;
+const images = item.images && item.images.length > 0 ? item.images : [];
+---
+
+<article
+  data-search-text={`${item.name} ${item.desc}`.toLowerCase()}
+  class="group rounded-2xl bg-white border border-stone-200 hover:border-rose-300 hover:shadow-lg transition-all overflow-hidden flex flex-col justify-between"
+>
+  <!-- Galería interactiva de fotos del producto -->
+  {images.length > 0 && (
+    <div
+      class="product-gallery relative h-56 bg-stone-100 overflow-hidden select-none"
+      data-total={images.length}
+      data-current="0"
+    >
+      {images.map((src, idx) => (
+        <img
+          src={src}
+          alt={`${item.name} - Foto ${idx + 1}`}
+          loading="lazy"
+          data-gallery-img={idx}
+          class={`absolute inset-0 w-full h-full object-cover transition-all duration-300 group-hover:scale-105 ${
+            idx === 0 ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
+          }`}
+        />
+      ))}
+
+      <!-- Badge del producto -->
+      {item.badge && (
+        <span class="absolute top-3 left-3 z-20 px-2.5 py-1 rounded-full text-[10px] uppercase tracking-wider font-bold bg-white/95 text-rose-700 border border-rose-200 shadow-xs">
+          {item.badge}
+        </span>
+      )}
+
+      <!-- Contador de fotos (visible al acercarse) -->
+      {images.length > 1 && (
+        <span
+          data-gallery-counter
+          class="absolute top-3 right-3 z-20 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-stone-900/75 text-white backdrop-blur-xs opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity"
+        >
+          1 / {images.length}
+        </span>
+      )}
+
+      <!-- Flechas prev/next (aparecen al acercarse al producto) -->
+      {images.length > 1 && (
+        <>
+          <button
+            type="button"
+            data-gallery-prev
+            aria-label="Foto anterior"
+            class="absolute left-2.5 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-stone-900 shadow-md flex items-center justify-center opacity-95 sm:opacity-0 sm:group-hover:opacity-100 transition-all cursor-pointer font-bold"
+          >
+            ‹
+          </button>
+          <button
+            type="button"
+            data-gallery-next
+            aria-label="Siguiente foto"
+            class="absolute right-2.5 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-stone-900 shadow-md flex items-center justify-center opacity-95 sm:opacity-0 sm:group-hover:opacity-100 transition-all cursor-pointer font-bold"
+          >
+            ›
+          </button>
+
+          <!-- Indicadores inferiores interactivos -->
+          <div class="absolute bottom-2.5 inset-x-0 z-20 flex items-center justify-center gap-1.5">
+            {images.map((_, idx) => (
+              <button
+                type="button"
+                data-gallery-dot={idx}
+                aria-label={`Ver foto ${idx + 1}`}
+                class={`h-1.5 rounded-full transition-all cursor-pointer ${
+                  idx === 0 ? "w-5 bg-white shadow-xs" : "w-2 bg-white/55 hover:bg-white/90"
+                }`}
+              />
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  )}
+
+  <!-- Información y botones de compra -->
+  <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+    <div>
+      <div class="flex items-start justify-between gap-2">
+        <h5 class="text-stone-900 font-bold text-base leading-snug">{item.name}</h5>
+      </div>
+      <p class="text-stone-600 text-xs sm:text-sm mt-1.5 leading-relaxed">
+        {item.desc}
+      </p>
+    </div>
+
+    {item.variants && item.variants.length > 0 && (
+      <div class="flex flex-wrap gap-2 pt-3 border-t border-stone-100">
+        {item.variants.map((v) => (
+          <button
+            type="button"
+            data-add-cart
+            data-id={`${item.id}-${v.type}`}
+            data-name={`${item.name} — ${v.label}`}
+            data-price={v.price}
+            data-mode={v.type}
+            class={`flex-1 min-w-[140px] px-3 py-2.5 rounded-xl text-xs font-medium transition-all cursor-pointer text-left flex items-center justify-between gap-2 ${
+              v.type === "mayorista"
+                ? "bg-amber-50 border border-amber-300 text-amber-950 hover:bg-amber-100"
+                : "bg-stone-50 border border-stone-200 text-stone-800 hover:bg-rose-700 hover:border-rose-700 hover:text-white"
+            }`}
+          >
+            <span class="truncate">{v.label}</span>
+            <span class="font-bold whitespace-nowrap">{formatCOP(v.price)}</span>
+          </button>
+        ))}
+      </div>
+    )}
+  </div>
+</article>

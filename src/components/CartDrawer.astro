@@ -1,0 +1,298 @@
+---
+import { siteConfig } from "../data/config";
+---
+
+<button
+  id="floating-cart-btn"
+  type="button"
+  data-open-cart
+  class="hidden fixed bottom-22 right-6 z-40 items-center gap-3 px-5 py-3 rounded-full bg-rose-700 text-white font-semibold shadow-xl shadow-rose-900/25 hover:bg-rose-800 hover:scale-105 transition-all cursor-pointer"
+>
+  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+  </svg>
+  <span class="text-sm">Ver pedido (<span id="floating-cart-count">0</span>)</span>
+  <span id="floating-cart-total" class="text-xs px-2 py-0.5 rounded-full bg-white/20 font-bold">$0</span>
+</button>
+
+<div
+  id="cart-toast"
+  class="pointer-events-none fixed bottom-6 left-1/2 -translate-x-1/2 z-50 opacity-0 translate-y-4 transition-all duration-300 px-5 py-2.5 rounded-full bg-stone-900 text-white text-xs sm:text-sm font-medium shadow-xl"
+>
+  Agregado a tu pedido
+</div>
+
+<div id="cart-modal" class="hidden fixed inset-0 z-50" data-wa={siteConfig.whatsappNumber}>
+  <div id="cart-backdrop" class="absolute inset-0 bg-stone-900/45 backdrop-blur-xs"></div>
+
+  <aside class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white border-l border-stone-200 shadow-2xl flex flex-col">
+    <div class="p-5 border-b border-stone-200 flex items-center justify-between">
+      <div>
+        <h3 class="text-xl font-bold text-stone-900 font-serif-editorial">Tu Pedido</h3>
+        <p class="text-xs text-stone-500">Envíos nacionales desde Vélez, Santander</p>
+      </div>
+      <button
+        type="button"
+        id="close-cart-btn"
+        class="p-2 rounded-full bg-stone-100 text-stone-600 hover:text-stone-900 cursor-pointer"
+        aria-label="Cerrar pedido"
+      >
+        ✕
+      </button>
+    </div>
+
+    <div id="free-shipping-bar" class="px-5 py-3 bg-amber-50 border-b border-amber-200/70 text-xs text-amber-950">
+      Envío gratis al detal en compras desde <strong class="text-rose-700">$120.000</strong>
+    </div>
+
+    <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3 bg-[#FFFDF9]">
+      <p class="text-stone-500 text-sm text-center py-10">Aún no has agregado productos.</p>
+    </div>
+
+    <div class="p-5 border-t border-stone-200 bg-white space-y-3">
+      <div class="grid grid-cols-2 gap-2">
+        <input
+          id="cart-customer-name"
+          type="text"
+          placeholder="Tu nombre o negocio"
+          class="px-3 py-2 rounded-xl bg-stone-50 border border-stone-300 text-stone-900 text-xs placeholder-stone-400 focus:outline-none focus:border-rose-600"
+        />
+        <input
+          id="cart-customer-city"
+          type="text"
+          placeholder="Ciudad / Depto."
+          class="px-3 py-2 rounded-xl bg-stone-50 border border-stone-300 text-stone-900 text-xs placeholder-stone-400 focus:outline-none focus:border-rose-600"
+        />
+      </div>
+
+      <div class="flex items-center justify-between text-base font-bold text-stone-900 pt-1">
+        <span>Total estimado</span>
+        <span id="cart-total-display" class="text-rose-700">$0</span>
+      </div>
+
+      <div class="flex gap-2">
+        <button
+          type="button"
+          id="clear-cart-btn"
+          class="px-4 py-3 rounded-xl bg-stone-100 border border-stone-200 text-stone-600 hover:text-stone-900 text-xs font-semibold cursor-pointer"
+        >
+          Vaciar
+        </button>
+        <button
+          type="button"
+          id="send-whatsapp-order"
+          class="flex-1 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition-colors cursor-pointer"
+        >
+          Enviar Pedido por WhatsApp
+        </button>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<script>
+  interface CartItem {
+    id: string;
+    name: string;
+    price: number;
+    qty: number;
+    mode: string;
+  }
+
+  const STORAGE_KEY = "mundo_raro_cart_v1";
+  const FREE_SHIPPING = 120000;
+
+  const loadCart = (): CartItem[] => {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    } catch {
+      return [];
+    }
+  };
+
+  let cart: CartItem[] = loadCart();
+
+  const saveCart = () => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+  };
+
+  const formatMoney = (n: number) => `$${n.toLocaleString("es-CO")}`;
+
+  const modal = document.getElementById("cart-modal");
+  const backdrop = document.getElementById("cart-backdrop");
+  const closeBtn = document.getElementById("close-cart-btn");
+  const itemsContainer = document.getElementById("cart-items-container");
+  const totalDisplay = document.getElementById("cart-total-display");
+  const floatingBtn = document.getElementById("floating-cart-btn");
+  const floatingCount = document.getElementById("floating-cart-count");
+  const floatingTotal = document.getElementById("floating-cart-total");
+  const toast = document.getElementById("cart-toast");
+  const shippingBar = document.getElementById("free-shipping-bar");
+
+  let toastTimer: number | undefined;
+  const showToast = (msg: string) => {
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.remove("opacity-0", "translate-y-4");
+    clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => {
+      toast.classList.add("opacity-0", "translate-y-4");
+    }, 2000);
+  };
+
+  const renderCart = () => {
+    const totalItems = cart.reduce((acc, i) => acc + i.qty, 0);
+    const totalAmount = cart.reduce((acc, i) => acc + i.price * i.qty, 0);
+
+    document.querySelectorAll("[data-cart-badge]").forEach((badge) => {
+      badge.textContent = String(totalItems);
+      if (totalItems > 0) {
+        badge.classList.remove("hidden");
+        badge.classList.add("inline-flex");
+      } else {
+        badge.classList.add("hidden");
+        badge.classList.remove("inline-flex");
+      }
+    });
+
+    if (floatingBtn && floatingCount && floatingTotal) {
+      floatingCount.textContent = String(totalItems);
+      floatingTotal.textContent = formatMoney(totalAmount);
+      if (totalItems > 0) {
+        floatingBtn.classList.remove("hidden");
+        floatingBtn.classList.add("flex");
+      } else {
+        floatingBtn.classList.add("hidden");
+        floatingBtn.classList.remove("flex");
+      }
+    }
+
+    if (totalDisplay) {
+      totalDisplay.textContent = formatMoney(totalAmount);
+    }
+
+    if (shippingBar) {
+      const hasWholesale = cart.some((i) => i.mode === "mayorista");
+      if (hasWholesale) {
+        shippingBar.innerHTML =
+          'Pedido con artículos <strong class="text-rose-700">Mayoristas</strong> · Coordinamos envío por transportadora nacional.';
+      } else if (totalAmount >= FREE_SHIPPING) {
+        shippingBar.innerHTML =
+          '¡Felicidades! Tu pedido califica para <strong class="text-emerald-700">ENVÍO GRATIS</strong> nacional.';
+      } else {
+        const diff = FREE_SHIPPING - totalAmount;
+        shippingBar.innerHTML = `Te faltan <strong class="text-rose-700">${formatMoney(diff)}</strong> para envío gratis al detal.`;
+      }
+    }
+
+    if (!itemsContainer) return;
+
+    if (cart.length === 0) {
+      itemsContainer.innerHTML =
+        '<p class="text-stone-500 text-sm text-center py-10">Aún no has agregado productos.</p>';
+      return;
+    }
+
+    itemsContainer.innerHTML = cart
+      .map(
+        (item, idx) => `
+      <div class="p-3.5 rounded-2xl bg-white border border-stone-200 flex items-center justify-between gap-3 shadow-2xs">
+        <div class="min-w-0">
+          <p class="text-stone-900 text-sm font-medium leading-snug">${item.name}</p>
+          <p class="text-xs text-rose-700 font-semibold mt-0.5">${formatMoney(item.price)} c/u</p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" data-dec="${idx}" class="w-7 h-7 rounded-lg bg-stone-100 border border-stone-200 text-stone-800 hover:bg-stone-200 cursor-pointer">-</button>
+          <span class="text-sm font-bold text-stone-900 w-5 text-center">${item.qty}</span>
+          <button type="button" data-inc="${idx}" class="w-7 h-7 rounded-lg bg-stone-100 border border-stone-200 text-stone-800 hover:bg-stone-200 cursor-pointer">+</button>
+        </div>
+      </div>
+    `
+      )
+      .join("");
+
+    itemsContainer.querySelectorAll("[data-inc]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.getAttribute("data-inc"));
+        cart[idx].qty += 1;
+        saveCart();
+        renderCart();
+      });
+    });
+
+    itemsContainer.querySelectorAll("[data-dec]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.getAttribute("data-dec"));
+        cart[idx].qty -= 1;
+        if (cart[idx].qty <= 0) cart.splice(idx, 1);
+        saveCart();
+        renderCart();
+      });
+    });
+  };
+
+  document.addEventListener("click", (e) => {
+    const target = (e.target as HTMLElement).closest("[data-add-cart]") as HTMLElement | null;
+    if (!target) return;
+
+    const id = target.dataset.id || "";
+    const name = target.dataset.name || "Producto";
+    const price = Number(target.dataset.price || 0);
+    const mode = target.dataset.mode || "detal";
+
+    const existing = cart.find((i) => i.id === id);
+    if (existing) {
+      existing.qty += 1;
+    } else {
+      cart.push({ id, name, price, qty: 1, mode });
+    }
+    saveCart();
+    renderCart();
+    showToast(`Agregado: ${name}`);
+  });
+
+  document.querySelectorAll("[data-open-cart]").forEach((btn) => {
+    btn.addEventListener("click", () => modal?.classList.remove("hidden"));
+  });
+
+  const closeCart = () => modal?.classList.add("hidden");
+  closeBtn?.addEventListener("click", closeCart);
+  backdrop?.addEventListener("click", closeCart);
+
+  document.getElementById("clear-cart-btn")?.addEventListener("click", () => {
+    cart = [];
+    saveCart();
+    renderCart();
+  });
+
+  document.getElementById("send-whatsapp-order")?.addEventListener("click", () => {
+    if (cart.length === 0) {
+      showToast("Agrega al menos un producto primero");
+      return;
+    }
+
+    const wa = modal?.dataset.wa || "573107805645";
+    const customerName = (document.getElementById("cart-customer-name") as HTMLInputElement)?.value.trim();
+    const customerCity = (document.getElementById("cart-customer-city") as HTMLInputElement)?.value.trim();
+    const total = cart.reduce((acc, i) => acc + i.price * i.qty, 0);
+
+    const lines = [
+      "Hola, quiero realizar el siguiente pedido:",
+      "",
+      ...cart.map(
+        (item) => `• ${item.qty}x ${item.name} — ${formatMoney(item.price * item.qty)}`
+      ),
+      "",
+      `*Total estimado:* ${formatMoney(total)}`,
+    ];
+
+    if (customerName) lines.push(`*Cliente / Negocio:* ${customerName}`);
+    if (customerCity) lines.push(`*Ciudad de envío:* ${customerCity}`);
+    lines.push("", "¿Me confirman disponibilidad y datos para el pago? ¡Gracias!");
+
+    const url = `https://wa.me/${wa}?text=${encodeURIComponent(lines.join("\n"))}`;
+    window.open(url, "_blank", "noopener,noreferrer");
+  });
+
+  renderCart();
+</script>

@@ -1,0 +1,161 @@
+---
+import { catalogCategories, formatCOP } from "../data/catalogo";
+
+const groups = [
+  { id: "tradicional", label: "Bocadillo Veleño" },
+  { id: "leche", label: "Manjares y Arequipes" },
+  { id: "industrial", label: "Línea Panadería (B2B)" },
+  { id: "combos", label: "Combos Nacionales" },
+] as const;
+---
+
+<section id="catalogo" class="py-20 px-4 sm:px-6 max-w-6xl mx-auto">
+  <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+    <p class="text-rose-700 text-xs uppercase tracking-[0.25em] font-bold mb-3">
+      Catálogo Directo de Fábrica
+    </p>
+    <h2 class="text-3xl sm:text-4xl font-bold text-stone-900 mb-4">
+      Compra al detal o surte tu negocio al por mayor
+    </h2>
+    <p class="text-stone-600 text-sm sm:text-base">
+      Selecciona los productos que necesitas en presentación individual o caja mayorista y envía tu pedido en un solo mensaje por WhatsApp.
+    </p>
+  </div>
+
+  <!-- Explorador completo por categorías -->
+  <div id="catalogo-completo" class="reveal">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 pb-4 border-b border-stone-200">
+      <div>
+        <p class="text-amber-800 text-xs uppercase tracking-[0.22em] font-semibold mb-1.5">
+          Lista Completa · Detal y Mayorista
+        </p>
+        <h3 class="text-2xl sm:text-3xl font-bold text-stone-900">
+          Explora por línea de producto
+        </h3>
+      </div>
+
+      <!-- Pestañas de filtro -->
+      <div class="flex flex-wrap gap-2" id="catalog-tabs">
+        <button
+          type="button"
+          data-group-filter="all"
+          class="tab-btn px-4 py-2 rounded-full text-xs font-semibold bg-rose-700 text-white transition-colors cursor-pointer"
+        >
+          Todos
+        </button>
+        {groups.map((g) => (
+          <button
+            type="button"
+            data-group-filter={g.id}
+            class="tab-btn px-4 py-2 rounded-full text-xs font-medium bg-white border border-stone-300 text-stone-700 hover:border-rose-700 hover:text-rose-700 transition-colors cursor-pointer"
+          >
+            {g.label}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <!-- Tarjetas de categorías -->
+    <div class="space-y-12">
+      {catalogCategories.map((cat) => (
+        <div data-category-group={cat.group} class="catalog-category-block">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+            <div>
+              <h4 class="text-xl sm:text-2xl font-bold text-stone-900">{cat.title}</h4>
+              {cat.note && <p class="text-xs sm:text-sm text-amber-800 mt-1">{cat.note}</p>}
+            </div>
+            <a
+              href={`/catalogo/${cat.id}`}
+              class="text-xs uppercase tracking-wider text-rose-700 hover:text-rose-900 font-bold whitespace-nowrap"
+            >
+              Ver página de categoría →
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {cat.items.map((item) => (
+              <div class="p-5 rounded-2xl bg-white border border-stone-200 hover:border-rose-300 hover:shadow-md transition-all flex flex-col justify-between gap-4">
+                <div>
+                  <div class="flex items-start justify-between gap-2">
+                    <h5 class="text-stone-900 font-semibold text-base">{item.name}</h5>
+                    {item.badge && (
+                      <span class="shrink-0 px-2.5 py-0.5 rounded-full text-[10px] uppercase tracking-wider font-bold bg-rose-50 text-rose-700 border border-rose-200">
+                        {item.badge}
+                      </span>
+                    )}
+                  </div>
+                  <p class="text-stone-600 text-xs sm:text-sm mt-1.5 leading-relaxed">
+                    {item.desc}
+                  </p>
+                </div>
+
+                {item.variants && item.variants.length > 0 && (
+                  <div class="flex flex-wrap gap-2 pt-3 border-t border-stone-100">
+                    {item.variants.map((v) => (
+                      <button
+                        type="button"
+                        data-add-cart
+                        data-id={`${item.id}-${v.type}`}
+                        data-name={`${item.name} — ${v.label}`}
+                        data-price={v.price}
+                        data-mode={v.type}
+                        class={`flex-1 min-w-[145px] px-3 py-2.5 rounded-xl text-xs font-medium transition-all cursor-pointer text-left flex items-center justify-between gap-2 ${
+                          v.type === "mayorista"
+                            ? "bg-amber-50 border border-amber-300 text-amber-950 hover:bg-amber-100"
+                            : "bg-stone-50 border border-stone-200 text-stone-800 hover:bg-rose-700 hover:border-rose-700 hover:text-white"
+                        }`}
+                      >
+                        <span class="truncate">{v.label}</span>
+                        <span class="font-bold whitespace-nowrap">{formatCOP(v.price)}</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const revealEls = document.querySelectorAll(".reveal");
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.1 }
+  );
+  revealEls.forEach((el) => observer.observe(el));
+
+  const tabBtns = document.querySelectorAll("[data-group-filter]");
+  const catBlocks = document.querySelectorAll("[data-category-group]");
+
+  tabBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const selected = btn.getAttribute("data-group-filter");
+      tabBtns.forEach((b) => {
+        b.classList.remove("bg-rose-700", "text-white", "font-semibold");
+        b.classList.add("bg-white", "border", "border-stone-300", "text-stone-700");
+      });
+      btn.classList.remove("bg-white", "border", "border-stone-300", "text-stone-700");
+      btn.classList.add("bg-rose-700", "text-white", "font-semibold");
+
+      catBlocks.forEach((block) => {
+        const group = block.getAttribute("data-category-group");
+        if (selected === "all" || group === selected) {
+          (block as HTMLElement).style.display = "block";
+        } else {
+          (block as HTMLElement).style.display = "none";
+        }
+      });
+    });
+  });
+</script>

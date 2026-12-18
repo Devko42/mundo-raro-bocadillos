@@ -1,0 +1,62 @@
+---
+import "../styles/global.css";
+import { siteConfig } from "../data/config";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${siteConfig.fullName} | Bocadillo Veleño al Detal y al Por Mayor`,
+  description = siteConfig.description,
+} = Astro.props;
+
+const schemaOrg = {
+  "@context": "https://schema.org",
+  "@type": "FoodEstablishment",
+  name: siteConfig.fullName,
+  description: siteConfig.description,
+  telephone: `+${siteConfig.whatsappNumber}`,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Cl. 9 #5Bis-01",
+    addressLocality: "Vélez",
+    addressRegion: "Santander",
+    addressCountry: "CO",
+  },
+  aggregateRating: {
+    "@type": "AggregateRating",
+    ratingValue: siteConfig.googleRating,
+    reviewCount: siteConfig.googleReviewsCount,
+  },
+};
+---
+
+<!doctype html>
+<html lang="es" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta
+      name="keywords"
+      content="bocadillo veleño, fábrica de bocadillos Vélez, proveedor de bocadillos Colombia, bocadillo al por mayor, bocadillo horneable panadería, dulces de guayaba Santander, Mundo Raro Vélez"
+    />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <title>{title}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <script type="application/ld+json" set:html={JSON.stringify(schemaOrg)} />
+  </head>
+  <body class="bg-[#FFFDF9] text-stone-800 font-['Inter',sans-serif] antialiased selection:bg-rose-200 selection:text-rose-950">
+    <slot />
+  </body>
+</html>
