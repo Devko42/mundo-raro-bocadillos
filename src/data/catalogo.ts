@@ -33,21 +33,21 @@ export const catalogCategories: CatalogCategory[] = [
   {
     id: "bocadillo-tradicional",
     title: "Bocadillo Veleño Tradicional",
-    shortDesc: "Hoja de bijao, lonjas extrafinas, combinados y displays para tienda.",
+    shortDesc: "Tumes en hoja de bijao, lonjas extrafinas, veleñitas y displays para tienda.",
     group: "tradicional",
     note: "Elaborado con guayaba seleccionada de la provincia de Vélez · Disponible al detal y en caja mayorista",
     items: [
       {
         id: "boc-bijao-20",
-        name: "Bocadillo en Hoja de Bijao (Paquete x 20 uds)",
+        name: "Bocadillo Tumes en Hoja de Bijao (Paquete x 20 uds)",
         priceDisplay: "$12.500",
         badge: "Más vendido",
         featured: true,
         desc: "El auténtico bocadillo veleño envuelto en hoja natural de bijao que conserva su aroma y frescura.",
         images: [
-          "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=800&q=80",
+          "/images/tumes.jpg",
+          "/images/clasic.jpg",
+          "/images/coco.webp",
         ],
         variants: [
           { label: "Detal (1 Paq x 20 uds)", price: 12500, type: "detal" },
@@ -56,13 +56,13 @@ export const catalogCategories: CatalogCategory[] = [
       },
       {
         id: "boc-lonja-500",
-        name: "Lonja de Bocadillo Extrafino (500g)",
+        name: "Lonja de Bocadillo Clásico Extrafino (500g)",
         priceDisplay: "$14.000",
         desc: "Corte tradicional en bloque de 500 gramos, textura firme y balance perfecto de dulce.",
         images: [
-          "https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80",
+          "/images/clasic.jpg",
+          "/images/tumes.jpg",
+          "/images/variado.jpg",
         ],
         variants: [
           { label: "Detal (500g)", price: 14000, type: "detal" },
@@ -71,14 +71,14 @@ export const catalogCategories: CatalogCategory[] = [
       },
       {
         id: "boc-combinado-18",
-        name: "Bocadillo Combinado Guayaba & Leche",
+        name: "Veleñitas / Bocadillo Combinado Guayaba & Leche",
         priceDisplay: "$15.000",
         badge: "Favorito",
         desc: "Tres capas tradicionales (guayaba roja, blanca y arequipe) en paquete de 18 unidades.",
         images: [
-          "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=800&q=80",
+          "/images/velenitas.webp",
+          "/images/clasic.jpg",
+          "/images/surtidos.webp",
         ],
         variants: [
           { label: "Detal (1 Paq)", price: 15000, type: "detal" },
@@ -91,9 +91,9 @@ export const catalogCategories: CatalogCategory[] = [
         priceDisplay: "$16.500",
         desc: "Empaque individual hermético ideal para tiendas de barrio, cafeterías y loncheras.",
         images: [
-          "https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=800&q=80",
+          "/images/surtidos.webp",
+          "/images/velenitas.webp",
+          "/images/tumes.jpg",
         ],
         variants: [
           { label: "Detal (Display x 30)", price: 16500, type: "detal" },
@@ -106,8 +106,9 @@ export const catalogCategories: CatalogCategory[] = [
         priceDisplay: "$16.000",
         desc: "Endulzado naturalmente para quienes cuidan su consumo de azúcar sin perder el sabor veleño.",
         images: [
-          "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=800&q=80",
+          "/images/clasic.jpg",
+          "/images/tumes.jpg",
+          "/images/variado.jpg",
         ],
         variants: [
           { label: "Detal (Paq x 12 uds)", price: 16000, type: "detal" },
@@ -118,21 +119,37 @@ export const catalogCategories: CatalogCategory[] = [
   },
   {
     id: "manjares-y-leche",
-    title: "Manjares de Leche y Arequipes",
-    shortDesc: "Arequipe artesanal de paila, panelitas de leche, cortado y cocadas.",
+    title: "Manjares de Leche, Cocadas y Arequipes",
+    shortDesc: "Cocadas artesanales, arequipe de paila, panelitas de leche y cortado.",
     group: "leche",
     note: "Dulces artesanales preparados con leche fresca de la región",
     items: [
       {
+        id: "cocadas-surtidas",
+        name: "Cocadas Artesanales (Blanca y Arequipe)",
+        priceDisplay: "$12.000",
+        badge: "Clásico",
+        featured: true,
+        desc: "Coco rallado natural caramelizado con leche y panela. Paquete x 12 unidades.",
+        images: [
+          "/images/coco.webp",
+          "/images/cocoss.webp",
+          "/images/variado.jpg",
+        ],
+        variants: [
+          { label: "Detal (Paq x 12)", price: 12000, type: "detal" },
+          { label: "Mayorista (Caja x 12 paq)", price: 124000, type: "mayorista" },
+        ],
+      },
+      {
         id: "arequipe-500",
         name: "Arequipe Artesanal Veleño",
         priceDisplay: "$13.000",
-        featured: true,
         desc: "Textura cremosa y cocción lenta en paila tradicional. Ideal para untar o acompañar obleas.",
         images: [
-          "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=800&q=80",
+          "/images/variado.jpg",
+          "/images/surtidos.webp",
+          "/images/clasic.jpg",
         ],
         variants: [
           { label: "Detal (500g)", price: 13000, type: "detal" },
@@ -145,8 +162,9 @@ export const catalogCategories: CatalogCategory[] = [
         priceDisplay: "$11.500",
         desc: "Suaves, dulces y recién hechas. Un clásico infaltable en cafeterías y tiendas típicas.",
         images: [
-          "https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=800&q=80",
+          "/images/cocoss.webp",
+          "/images/coco.webp",
+          "/images/velenitas.webp",
         ],
         variants: [
           { label: "Detal (1 Paq)", price: 11500, type: "detal" },
@@ -159,26 +177,13 @@ export const catalogCategories: CatalogCategory[] = [
         priceDisplay: "$14.500",
         desc: "Combinación tradicional santandereana de leche cortada caramelizada y centro de guayaba.",
         images: [
-          "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80",
+          "/images/clasic.jpg",
+          "/images/variado.jpg",
+          "/images/surtidos.webp",
         ],
         variants: [
           { label: "Detal (400g)", price: 14500, type: "detal" },
           { label: "Mayorista (Caja x 12 uds)", price: 150000, type: "mayorista" },
-        ],
-      },
-      {
-        id: "cocadas-surtidas",
-        name: "Cocadas Artesanales (Blanca y Arequipe)",
-        priceDisplay: "$12.000",
-        desc: "Coco rallado natural caramelizado con leche y panela. Paquete x 12 unidades.",
-        images: [
-          "https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=800&q=80",
-        ],
-        variants: [
-          { label: "Detal (Paq x 12)", price: 12000, type: "detal" },
-          { label: "Mayorista (Caja x 12 paq)", price: 124000, type: "mayorista" },
         ],
       },
     ],
@@ -198,9 +203,9 @@ export const catalogCategories: CatalogCategory[] = [
         featured: true,
         desc: "Fórmula termoestable que no se derrite ni humedece la masa en el horno. Ideal para roscones y pasteles de gloria.",
         images: [
-          "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=800&q=80",
+          "/images/clasic.jpg",
+          "/images/tumes.jpg",
+          "/images/variado.jpg",
         ],
         variants: [
           { label: "Unidad (Bloque 5 kg)", price: 48000, type: "detal" },
@@ -213,8 +218,9 @@ export const catalogCategories: CatalogCategory[] = [
         priceDisplay: "$52.000",
         desc: "Arequipe de alta consistencia diseñado para relleno de pastelería, alfajores y tortas.",
         images: [
-          "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80",
+          "/images/variado.jpg",
+          "/images/surtidos.webp",
+          "/images/coco.webp",
         ],
         variants: [
           { label: "Unidad (Balde 4 kg)", price: 52000, type: "detal" },
@@ -227,8 +233,9 @@ export const catalogCategories: CatalogCategory[] = [
         priceDisplay: "$39.000",
         desc: "Pulpa natural tamizada con brillo perfecto para glaseados, cheesecakes y postres.",
         images: [
-          "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=800&q=80",
+          "/images/velenitas.webp",
+          "/images/clasic.jpg",
+          "/images/tumes.jpg",
         ],
         variants: [
           { label: "Unidad (3.8 kg)", price: 39000, type: "detal" },
@@ -241,8 +248,9 @@ export const catalogCategories: CatalogCategory[] = [
         priceDisplay: "$11.000",
         desc: "Dulce cristalino de guayaba veleña, excelente para restaurantes y venta al mostrador.",
         images: [
-          "https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=800&q=80",
+          "/images/clasic.jpg",
+          "/images/velenitas.webp",
+          "/images/surtidos.webp",
         ],
         variants: [
           { label: "Detal (350g)", price: 11000, type: "detal" },
@@ -266,9 +274,9 @@ export const catalogCategories: CatalogCategory[] = [
         featured: true,
         desc: "Incluye: 2 paquetes de bocadillo en hoja, 1 lonja combinada, 1 arequipe 500g, 1 paquete de panelitas y 1 espejuelo.",
         images: [
-          "https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=800&q=80",
+          "/images/surtidos.webp",
+          "/images/variado.jpg",
+          "/images/tumes.jpg",
         ],
         variants: [
           { label: "Detal (1 Caja)", price: 65000, type: "detal" },
@@ -282,8 +290,9 @@ export const catalogCategories: CatalogCategory[] = [
         badge: "Envío Gratis",
         desc: "Supera el tope de envío gratis a ciudades principales. Ideal para familias, oficinas o compartir.",
         images: [
-          "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=800&q=80",
+          "/images/variado.jpg",
+          "/images/surtidos.webp",
+          "/images/coco.webp",
         ],
         variants: [
           { label: "Combo Completo (Envío Gratis)", price: 125000, type: "detal" },
@@ -296,9 +305,9 @@ export const catalogCategories: CatalogCategory[] = [
         badge: "Alta Rentabilidad",
         desc: "Surtido mixto de los 6 productos con mayor rotación (30 paquetes/unidades listas para exhibir). Margen sugerido del 35% al 45%.",
         images: [
-          "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80",
+          "/images/surtidos.webp",
+          "/images/tumes.jpg",
+          "/images/cocoss.webp",
         ],
         variants: [
           { label: "Pack Emprendedor (30 uds mixtas)", price: 320000, type: "mayorista" },
